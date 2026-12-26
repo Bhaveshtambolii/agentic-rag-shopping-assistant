@@ -1,0 +1,10 @@
+FROM diegosouzapw/omniroute:latest
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y nodejs npm && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Put back the original user if the image expects one
